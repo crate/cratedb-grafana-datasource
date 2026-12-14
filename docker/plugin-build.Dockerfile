@@ -4,9 +4,9 @@
 #
 # Versions track .nvmrc / package.json `packageManager` / go.mod. GOTOOLCHAIN is
 # left on `auto` so go.mod's exact patch release is fetched if the image lags.
-FROM golang:1.26-bookworm AS go
+FROM golang:1.27-bookworm AS go
 
-FROM node:22-bookworm
+FROM node:24-bookworm
 COPY --from=go /usr/local/go /usr/local/go
 ENV PATH="/usr/local/go/bin:${PATH}" \
     GOPATH=/go \
