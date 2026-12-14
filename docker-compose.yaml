@@ -31,7 +31,7 @@ services:
   # Pinned to a current release so a fresh `up` is reproducible; override with
   # GRAFANA_VERSION.
   grafana:
-    image: grafana/grafana:${GRAFANA_VERSION:-13.2.1}
+    image: grafana/grafana:${GRAFANA_VERSION:-13.4.0}
     ports:
       - "3000:3000"
     volumes:

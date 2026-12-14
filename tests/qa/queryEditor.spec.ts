@@ -16,7 +16,7 @@ async function runQuery(panelEditPage: PanelEditPage, page: Page) {
 
 test('a new query opens in the builder and produces runnable SQL', async ({ panelEditPage, page, shot, browserProblems }) => {
   await panelEditPage.datasource.set('CrateDB');
-  await page.getByTestId('data-testid query-tab-add-query').click();
+  await page.getByRole('button', { name: 'Add query', exact: true }).click();
   await expect(page.getByRole('radio', { name: 'Builder' }).last()).toBeChecked({ timeout: 15_000 });
   await shot('builder-empty');
 

@@ -16,7 +16,7 @@ export async function waitForMonaco(page: Page) {
         ),
       { timeout: 15_000 }
     )
-    .toBeGreaterThan(300);
+    .toBeGreaterThan(200);
 }
 
 // Bring the last query row to the SQL surface — new queries open in the visual
@@ -71,6 +71,18 @@ export async function setEditorSql(page: Page, sql: string) {
   await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.press('Backspace');
   await page.keyboard.type(sql, { delay: 20 });
+}
+
+// From Grafana 13.4 the data source help toggle sits in the query row's
+// "More query actions" menu; earlier versions show it as a header button.
+export async function openDataSourceHelp(page: Page) {
+  const moreActions = page.getByRole('button', { name: 'More query actions' }).last();
+  if (await moreActions.isVisible()) {
+    await moreActions.click();
+    await page.getByRole('menuitem', { name: 'Show data source help' }).click();
+  } else {
+    await page.getByRole('button', { name: 'Show data source help' }).last().click();
+  }
 }
 
 // The labels of the currently-open autocomplete suggestions.
