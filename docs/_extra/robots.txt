@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+Sitemap: https://docs.cratedb.com/projects/cratedb-grafana-datasource/site.xml
