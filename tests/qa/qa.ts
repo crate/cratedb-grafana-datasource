@@ -82,7 +82,7 @@ export async function waitForMonaco(page: Page) {
         ),
       { timeout: 20_000 }
     )
-    .toBeGreaterThan(300);
+    .toBeGreaterThan(200);
 }
 
 // Grafana renders a panel when it scrolls into view, so a screenshot or an

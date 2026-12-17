@@ -18,7 +18,7 @@ interface MonacoLike {
 // leaves the editor at a ~5px sliver. SQLEditor hides its instance, so lay it out via
 // Monaco's global registry — and, once found, register the macro hover against its
 // language id (SQLEditor mints one per editor; plugin-ui offers no hover hook).
-export function useMonacoAutoLayout<T extends HTMLElement>(): React.RefObject<T> {
+export function useMonacoAutoLayout<T extends HTMLElement>(): React.RefObject<T | null> {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;

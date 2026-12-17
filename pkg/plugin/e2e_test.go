@@ -39,7 +39,7 @@ const (
 	e2eDatasourceUID = "cratedb-dev" // provisioned by provisioning/datasources/cratedb.yaml
 	e2eFixture       = "doc.e2e_probe"
 	// keep in step with the GRAFANA_VERSION default in docker-compose.yaml
-	defaultGrafanaVersion = "13.2.1"
+	defaultGrafanaVersion = "13.4.0"
 )
 
 type e2eEnv struct {

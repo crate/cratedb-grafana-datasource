@@ -9,7 +9,7 @@ test('picking a seeded table builds a running time-series query', { tag: '@criti
   // cold-page loads (Monaco, introspection) can eat most of the default budget
   test.slow();
   await panelEditPage.datasource.set('CrateDB');
-  await page.getByTestId('data-testid query-tab-add-query').click();
+  await page.getByRole('button', { name: 'Add query', exact: true }).click();
   await expect(page.getByRole('radio', { name: 'Builder' }).last()).toBeChecked({ timeout: 15_000 });
 
   await pickBuilderTable(page, 'demo_metrics');
@@ -28,7 +28,7 @@ test('picking a seeded table builds a running time-series query', { tag: '@criti
 // back restores the builder state without a confirmation (the SQL is untouched).
 test('builder state survives a round-trip through the SQL editor', async ({ panelEditPage, page }) => {
   await panelEditPage.datasource.set('CrateDB');
-  await page.getByTestId('data-testid query-tab-add-query').click();
+  await page.getByRole('button', { name: 'Add query', exact: true }).click();
   await pickBuilderTable(page, 'demo_metrics');
   await expect(page.getByTestId('sql-preview').last()).toContainText('$__timeGroupAlias', { timeout: 15_000 });
 
