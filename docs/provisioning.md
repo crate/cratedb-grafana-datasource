@@ -6,7 +6,7 @@ in the Docker image) at startup.
 
 While the plugin ships unsigned, the same Grafana instance also needs
 `allow_loading_unsigned_plugins = cratedb-cratedb-datasource`, or the provisioned data source
-resolves to nothing. See [Installation](../README.md#installation).
+resolves to nothing. See [Installation](installation.md).
 
 ## Full example
 
