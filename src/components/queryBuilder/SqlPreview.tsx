@@ -13,7 +13,7 @@ const getStyles = (theme: GrafanaTheme2) => ({
     backgroundColor: theme.colors.background.secondary,
     color: theme.colors.text.primary,
     fontFamily: theme.typography.fontFamilyMonospace,
-    fontSize: theme.typography.bodySmall.fontSize,
+    fontSize: theme.typography.pxToRem(12),
     whiteSpace: 'pre-wrap',
   }),
 });

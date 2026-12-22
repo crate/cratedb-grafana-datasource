@@ -22,7 +22,6 @@ function makeProps(jsonData: Partial<CrateDBOptions> = {}): Props {
     access: 'proxy',
     url: '',
     user: '',
-    database: '',
     basicAuth: false,
     basicAuthUser: '',
     isDefault: false,

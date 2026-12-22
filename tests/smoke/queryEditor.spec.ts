@@ -9,7 +9,7 @@ test('new queries open in the builder; the SQL editor is one switch away', { tag
   // datasource. On a fresh instance the auto-created row A can predate the
   // datasource selection (sole datasource, no change event) — adding a row
   // exercises the defaults deterministically.
-  await page.getByTestId('data-testid query-tab-add-query').click();
+  await page.getByRole('button', { name: 'Add query', exact: true }).click();
 
   // New queries open in the visual builder, not yet runnable (no table picked).
   await expect(page.getByRole('radio', { name: 'Builder' }).last()).toBeChecked({ timeout: 15_000 });
