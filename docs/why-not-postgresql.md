@@ -9,7 +9,7 @@ CrateDB only partly shares. Pointed at CrateDB, this plugin does what the generi
 partially emulates. That yields dependable schema, table and column completion,
 keeps the `sys` schema available for cluster monitoring, and puts a TTL cache in front of
 introspection so completion popups don't hammer the cluster. It also imposes no CrateDB
-`parse_ident()` floor — see [Requirements](../README.md#requirements).
+`parse_ident()` floor — see [Requirements](installation.md#requirements).
 
 **2. CrateDB-native time-series SQL.** `$__timeGroup` expands to CrateDB's `DATE_BIN` and time
 filters to millisecond-precision literals, where the generic adapter emits PostgreSQL
